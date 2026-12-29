@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Expense Tracker</h1>
+        <p class="subtitle">Monitor your income, expenses, and financial insights</p>
+      </div>
+      <div class="header-actions">
+        <select id="currency-select" aria-label="Select Currency">
+          <option value="₹" selected>INR (₹)</option>
+          <option value="$">USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+        </select>
+        <button id="clear-all-btn" class="btn btn-outline-danger" title="Clear all transactions">Reset Data</button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="card summary-card balance">
+        <span class="label">Current Balance</span>
+        <h2 id="total-balance">₹0.00</h2>
+      </div>
+      <div class="card summary-card income">
+        <span class="label">Total Income</span>
+        <h2 id="total-income">₹0.00</h2>
+      </div>
+      <div class="card summary-card expense">
+        <span class="label">Total Expenses</span>
+        <h2 id="total-expense">₹0.00</h2>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Left Column: Form & Chart -->
+      <div class="left-column">
+        <div class="card">
+          <h3 id="form-title">Add Transaction</h3>
+          <form id="transaction-form">
+            <input type="hidden" id="edit-id" />
+            
+            <div class="form-group type-toggle">
+              <label class="toggle-btn">
+                <input type="radio" name="type" value="expense" checked />
+                <span>Expense</span>
+              </label>
+              <label class="toggle-btn">
+                <input type="radio" name="type" value="income" />
+                <span>Income</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Description</label>
+              <input type="text" id="title" placeholder="e.g. Groceries, Salary" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required />
+              </div>
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" required></select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn btn-primary">Add Transaction</button>
+              <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Expense Breakdown</h3>
+          <div class="chart-wrapper">
+            <canvas id="expense-chart"></canvas>
+            <p id="chart-empty-msg" class="empty-msg hidden">No expenses to display yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Transaction History -->
+      <div class="right-column">
+        <div class="card history-card">
+          <div class="history-header">
+            <h3>Transaction History</h3>
+            <div class="filters">
+              <input type="text" id="search-input" placeholder="Search..." aria-label="Search transactions" />
+              <select id="filter-type" aria-label="Filter by type">
+                <option value="all">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <select id="filter-category" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <ul id="transaction-list" class="transaction-list"></ul>
+            <p id="empty-list-msg" class="empty-msg hidden">No transactions found.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
